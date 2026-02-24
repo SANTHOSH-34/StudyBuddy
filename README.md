@@ -8,7 +8,7 @@ This project was built as a hackathon MVP focusing on clean architecture, full C
 
 ## 🔗 Live Demo
 
-(If deployed, add your link here)
+(https://study-buddy--lavudyasanthosh.replit.app)
 
 ---
 
