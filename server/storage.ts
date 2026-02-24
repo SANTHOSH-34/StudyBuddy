@@ -3,6 +3,7 @@ import {
   courses,
   notes,
   type CreateCourseRequest,
+  type UpdateCourseRequest,
   type CreateNoteRequest,
   type UpdateNoteRequest,
   type CourseResponse,
@@ -12,7 +13,9 @@ import { eq } from "drizzle-orm";
 
 export interface IStorage {
   getCourses(): Promise<CourseResponse[]>;
+  getCourse(id: number): Promise<CourseResponse | undefined>;
   createCourse(course: CreateCourseRequest): Promise<CourseResponse>;
+  updateCourse(id: number, updates: UpdateCourseRequest): Promise<CourseResponse>;
   deleteCourse(id: number): Promise<void>;
 
   getNotesByCourse(courseId: number): Promise<NoteResponse[]>;
@@ -27,9 +30,22 @@ export class DatabaseStorage implements IStorage {
     return await db.select().from(courses);
   }
 
+  async getCourse(id: number): Promise<CourseResponse | undefined> {
+    const [course] = await db.select().from(courses).where(eq(courses.id, id));
+    return course;
+  }
+
   async createCourse(course: CreateCourseRequest): Promise<CourseResponse> {
     const [created] = await db.insert(courses).values(course).returning();
     return created;
+  }
+
+  async updateCourse(id: number, updates: UpdateCourseRequest): Promise<CourseResponse> {
+    const [updated] = await db.update(courses)
+      .set(updates)
+      .where(eq(courses.id, id))
+      .returning();
+    return updated;
   }
 
   async deleteCourse(id: number): Promise<void> {

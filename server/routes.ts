@@ -41,6 +41,22 @@ export async function registerRoutes(
     res.status(204).send();
   });
 
+  app.put(api.courses.update.path, async (req, res) => {
+    try {
+      const input = api.courses.update.input.parse(req.body);
+      const updated = await storage.updateCourse(Number(req.params.id), input);
+      res.json(updated);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({
+          message: err.errors[0].message,
+          field: err.errors[0].path.join('.'),
+        });
+      }
+      throw err;
+    }
+  });
+
   app.get(api.notes.listByCourse.path, async (req, res) => {
     const notes = await storage.getNotesByCourse(Number(req.params.courseId));
     res.json(notes);

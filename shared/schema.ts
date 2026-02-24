@@ -46,6 +46,7 @@ export type Note = typeof notes.$inferSelect;
 
 // Explicit API Contract Types
 export type CreateCourseRequest = InsertCourse;
+export type UpdateCourseRequest = Partial<InsertCourse>;
 export type CreateNoteRequest = InsertNote;
 export type UpdateNoteRequest = Partial<InsertNote>;
 
